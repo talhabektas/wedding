@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Düğün Anıları 💕</title>
+  <meta name="description"
+    content="Düğünümüze ait en güzel anları bizimle paylaşın! Fotoğraf ve videolarınızı buradan yükleyebilirsiniz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ─── CONFIG (developer reference only) ─── */
+    /* AWS credentials are in the CONFIG object in the script section below */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --pink-50: #fdf2f8;
+      --pink-100: #fce7f3;
+      --pink-200: #fbcfe8;
+      --pink-300: #f9a8d4;
+      --pink-400: #f472b6;
+      --pink-500: #ec4899;
+      --pink-600: #db2777;
+      --cream: #fffbf5;
+      --cream-dark: #fef3e2;
+      --rose-gold: #b76e79;
+      --rose-gold-light: #d4a0a7;
+      --text-primary: #4a3728;
+      --text-secondary: #7c6456;
+      --text-muted: #a89282;
+      --success: #059669;
+      --error: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(183, 110, 121, 0.12);
+      --shadow-md: 0 4px 14px rgba(183, 110, 121, 0.15);
+      --shadow-lg: 0 10px 30px rgba(183, 110, 121, 0.2);
+      --shadow-xl: 0 20px 50px rgba(183, 110, 121, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--pink-50) 50%, var(--cream-dark) 100%);
+      min-height: 100vh;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ─── Floating hearts background ─── */
+    .bg-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.08;
+      animation: floatHeart linear infinite;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(1);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.08;
+      }
+
+      90% {
+        opacity: 0.08;
+      }
+
+      100% {
+        transform: translateY(-20vh) rotate(360deg) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    /* ─── Container ─── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* ─── Hero Image ─── */
+    .hero-wrapper {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .hero-img {
+      width: 100%;
+      max-width: 480px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      object-fit: cover;
+      aspect-ratio: 16 / 9;
+    }
+
+    /* ─── Header ─── */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      font-weight: 700;
+      color: var(--rose-gold);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .header .heart-divider {
+      font-size: 1.4rem;
+      letter-spacing: 8px;
+      color: var(--pink-300);
+      margin: 8px 0;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    .header p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    /* ─── Upload Card ─── */
+    .upload-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(251, 207, 232, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ─── Drop Zone ─── */
+    .drop-zone {
+      border: 2px dashed var(--pink-200);
+      border-radius: var(--radius-md);
+      padding: 32px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, var(--pink-50) 0%, var(--cream) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drop-zone::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, var(--pink-100) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.dragover {
+      border-color: var(--pink-400);
+      background: linear-gradient(135deg, var(--pink-100) 0%, var(--cream) 100%);
+      transform: scale(1.01);
+    }
+
+    .drop-zone:hover::before,
+    .drop-zone.dragover::before {
+      opacity: 1;
+    }
+
+    .drop-zone-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .drop-zone-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .drop-zone-text .main-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .drop-zone-text .sub-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── Select Button ─── */
+    .select-btn {
+      display: block;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 16px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--pink-400) 0%, var(--rose-gold) 100%);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(244, 114, 182, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .select-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .select-btn:hover:not(:disabled)::after {
+      opacity: 1;
+    }
+
+    .select-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(244, 114, 182, 0.45);
+    }
+
+    .select-btn:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(244, 114, 182, 0.3);
+    }
+
+    .select-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .select-btn .btn-icon {
+      margin-right: 8px;
+    }
+
+    /* ─── File List ─── */
+    .file-list {
+      margin-top: 20px;
+    }
+
+    .file-item {
+      background: var(--cream);
+      border: 1px solid var(--pink-100);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .file-item-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .file-item-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .file-item-name {
+      flex: 1;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-item-size {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .file-item-status {
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .file-item-remove {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .file-item-remove:hover {
+      color: var(--error);
+      background: rgba(220, 38, 38, 0.08);
+    }
+
+    /* ─── Progress Bar ─── */
+    .progress-wrap {
+      height: 6px;
+      background: var(--pink-100);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--pink-400), var(--rose-gold));
+      transition: width 0.3s ease;
+    }
+
+    .progress-bar.success {
+      background: linear-gradient(90deg, #34d399, var(--success));
+    }
+
+    .progress-bar.error {
+      background: var(--error);
+    }
+
+    .progress-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    /* ─── Upload Button ─── */
+    .upload-btn {
+      display: none;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 20px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.3);
+    }
+
+    .upload-btn.visible {
+      display: block;
+    }
+
+    .upload-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(5, 150, 105, 0.4);
+    }
+
+    .upload-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .upload-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ─── Messages ─── */
+    .message {
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-top: 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.5;
+      animation: slideIn 0.3s ease;
+    }
+
+    .message.error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .message.info {
+      display: block;
+      background: var(--pink-50);
+      border: 1px solid var(--pink-200);
+      color: var(--text-secondary);
+    }
+
+    /* ─── Limits Info ─── */
+    .limits-info {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── Success Screen ─── */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .success-screen.visible {
+      display: block;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-screen .big-check {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0);
+      }
+
+      80% {
+        transform: scale(1.2);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .success-screen h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--rose-gold);
+      margin-bottom: 12px;
+    }
+
+    .success-screen p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .reset-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      border: 2px solid var(--pink-300);
+      background: transparent;
+      color: var(--pink-500);
+      border-radius: var(--radius-md);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .reset-btn:hover {
+      background: var(--pink-500);
+      color: #fff;
+      border-color: var(--pink-500);
+    }
+
+    /* ─── Celebration Hearts Animation ─── */
+    .celebration-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .celebration-heart {
+      position: absolute;
+      animation: celebrateHeart linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes celebrateHeart {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        transform: translateY(-10vh) rotate(30deg) scale(1);
+        opacity: 1;
+      }
+
+      80% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(720deg) scale(0.3);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+      }
+
+      5% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── Responsive ─── */
+    @media (min-width: 640px) {
+      .container {
+        padding: 32px 24px 60px;
+      }
+
+      .upload-card {
+        padding: 36px 32px;
+      }
+
+      .drop-zone {
+        padding: 40px 24px;
+      }
+    }
+
+    /* ─── Hidden file input ─── */
+    #fileInput {
+      display: none;
+    }
+
+    /* ─── Spinner ─── */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background floating hearts -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- Celebration container -->
+  <div class="celebration-container" id="celebrationContainer"></div>
+
+  <div class="container">
+
+    <!-- Hero Image -->
+    <div class="hero-wrapper">
+      <img src="Gemini_Generated_Image_kqwayskqwayskqwa (1).png" alt="Düğün illüstrasyonu" class="hero-img"
+        id="heroImg">
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <h1>Anılarınızı Paylaşın</h1>
+      <div class="heart-divider">♥ ♥ ♥</div>
+      <p>
+        Düğünümüzde çektiğiniz fotoğraf ve videoları bizimle paylaşır mısınız?
+        Her anı çok değerli bizim için 💕
+      </p>
+    </header>
+
+    <!-- Upload Card -->
+    <div class="upload-card" id="uploadCard">
+
+      <!-- Drop Zone -->
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-zone-icon">📸</div>
+        <div class="drop-zone-text">
+          <div class="main-text">Dosyalarınızı buraya sürükleyin</div>
+          <div class="sub-text">veya aşağıdaki butona dokunun</div>
+        </div>
+      </div>
+
+      <!-- File Input -->
+      <input type="file" id="fileInput" multiple accept="image/*,video/*">
+
+      <!-- Select Button -->
+      <button class="select-btn" id="selectBtn">
+        <span class="btn-icon">📷</span> Fotoğraf veya Video Seç
+      </button>
+
+      <!-- File List -->
+      <div class="file-list" id="fileList"></div>
+
+      <!-- Upload Button -->
+      <button class="upload-btn" id="uploadBtn">
+        💌 Yükle
+      </button>
+
+      <!-- Messages -->
+      <div class="message" id="messageBox"></div>
+
+      <!-- Limits -->
+      <div class="limits-info">
+        📌 Fotoğraf maks. 20 MB · Video maks. 500 MB · Tek seferde en fazla 30 dosya
+      </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="success-screen" id="successScreen">
+      <div class="big-check">💕</div>
+      <h2>Çok Teşekkür Ederiz!</h2>
+      <p>
+        Fotoğraf ve videolarınız başarıyla yüklendi.
+        Bu güzel anıları bizimle paylaştığınız için çok mutluyuz! 🥰
+      </p>
+      <button class="reset-btn" id="resetBtn">
+        📸 Daha Fazla Yükle
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Sevgiyle hazırlandı 💕
+    </footer>
+  </div>
+
+  <!-- ─── UI Script ─── -->
+  <script>
+    var MAX_PHOTO_SIZE = 20 * 1024 * 1024;
+    var MAX_VIDEO_SIZE = 500 * 1024 * 1024;
+    var MAX_FILE_COUNT = 30;
+    var ACCEPTED_TYPES = ['image/', 'video/'];
+
+    var selectedFiles = [];
+    var isUploading = false;
+
+    var dropZone = document.getElementById('dropZone');
+    var fileInput = document.getElementById('fileInput');
+    var selectBtn = document.getElementById('selectBtn');
+    var fileList = document.getElementById('fileList');
+    var uploadBtn = document.getElementById('uploadBtn');
+    var messageBox = document.getElementById('messageBox');
+    var uploadCard = document.getElementById('uploadCard');
+    var successScreen = document.getElementById('successScreen');
+    var resetBtn = document.getElementById('resetBtn');
+
+    // ─── Background Hearts ───
+    (function () {
+      var container = document.getElementById('bgHearts');
+      var hearts = ['💕', '💗', '💖', '♥', '❤', '💘', '🤍', '💛'];
+      for (var i = 0; i < 15; i++) {
+        var heart = document.createElement('span');
+        heart.className = 'bg-heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (15 + Math.random() * 20) + 's';
+        heart.style.animationDelay = (Math.random() * 15) + 's';
+        heart.style.fontSize = (12 + Math.random() * 16) + 'px';
+        container.appendChild(heart);
+      }
+    })();
+
+    function uuid() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        var r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+    }
+
+    function getDatePrefix() {
+      var d = new Date();
+      return d.getFullYear() + '-' +
+        String(d.getMonth() + 1).padStart(2, '0') + '-' +
+        String(d.getDate()).padStart(2, '0');
+    }
+
+    function getFileIcon(type) {
+      if (type.startsWith('image/')) return '🖼️';
+      if (type.startsWith('video/')) return '🎬';
+      return '📄';
+    }
+
+    function isAcceptedType(type) {
+      return ACCEPTED_TYPES.some(function (t) { return type.startsWith(t); });
+    }
+
+    function showMessage(text, type) {
+      messageBox.textContent = text;
+      messageBox.className = 'message ' + type;
+    }
+
+    function hideMessage() {
+      messageBox.className = 'message';
+    }
+
+    function validateFile(file) {
+      if (!isAcceptedType(file.type)) {
+        return 'Sadece fotoğraf ve video dosyaları yüklenebilir.';
+      }
+      if (file.type.startsWith('image/') && file.size > MAX_PHOTO_SIZE) {
+        return '"' + file.name + '" çok büyük. Fotoğraflar en fazla 20 MB olabilir.';
+      }
+      if (file.type.startsWith('video/') && file.size > MAX_VIDEO_SIZE) {
+        return '"' + file.name + '" çok büyük. Videolar en fazla 500 MB olabilir.';
+      }
+      return null;
+    }
+
+    function renderFiles() {
+      fileList.innerHTML = '';
+      if (selectedFiles.length === 0) {
+        uploadBtn.classList.remove('visible');
+        return;
+      }
+      uploadBtn.classList.add('visible');
+      selectedFiles.forEach(function (f, idx) {
+        var item = document.createElement('div');
+        item.className = 'file-item';
+        item.id = 'file-item-' + idx;
+        item.innerHTML =
+          '<div class="file-item-header">' +
+          '<span class="file-item-icon">' + getFileIcon(f.type) + '</span>' +
+          '<span class="file-item-name" title="' + f.name + '">' + f.name + '</span>' +
+          '<span class="file-item-size">' + formatSize(f.size) + '</span>' +
+          '<span class="file-item-status" id="status-' + idx + '"></span>' +
+          '<button class="file-item-remove" data-idx="' + idx + '" title="Kaldır" aria-label="Kaldır">✕</button>' +
+          '</div>' +
+          '<div class="progress-wrap"><div class="progress-bar" id="progress-' + idx + '"></div></div>' +
+          '<div class="progress-text" id="progress-text-' + idx + '"></div>';
+        fileList.appendChild(item);
+      });
+      fileList.querySelectorAll('.file-item-remove').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          if (isUploading) return;
+          var idx = parseInt(e.currentTarget.dataset.idx);
+          selectedFiles.splice(idx, 1);
+          renderFiles();
+          hideMessage();
+        });
+      });
+    }
+
+    function addFiles(newFiles) {
+      hideMessage();
+      var files = Array.from(newFiles);
+      if (selectedFiles.length + files.length > MAX_FILE_COUNT) {
+        showMessage('Tek seferde en fazla ' + MAX_FILE_COUNT + ' dosya seçebilirsiniz.', 'error');
+        return;
+      }
+      for (var i = 0; i < files.length; i++) {
+        var err = validateFile(files[i]);
+        if (err) { showMessage(err, 'error'); return; }
+        selectedFiles.push(files[i]);
+      }
+      renderFiles();
+    }
+
+    dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', function (e) { e.preventDefault(); dropZone.classList.remove('dragover'); });
+    dropZone.addEventListener('drop', function (e) {
+      e.preventDefault(); dropZone.classList.remove('dragover');
+      if (!isUploading) addFiles(e.dataTransfer.files);
+    });
+    dropZone.addEventListener('click', function () { if (!isUploading) fileInput.click(); });
+
+    selectBtn.addEventListener('click', function () { if (!isUploading) fileInput.click(); });
+    fileInput.addEventListener('change', function (e) {
+      if (e.target.files.length > 0) { addFiles(e.target.files); fileInput.value = ''; }
+    });
+
+    function buildKey(file) {
+      var prefix = file.type.startsWith('image/') ? 'photos' : 'videos';
+      var date = getDatePrefix();
+      var safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').substring(0, 100);
+      return prefix + '/' + date + '/' + uuid() + '-' + safeName;
+    }
+
+    function triggerCelebration() {
+      var container = document.getElementById('celebrationContainer');
+      container.innerHTML = '';
+      var hearts = ['💕', '💗', '💖', '❤️', '💘', '🤍', '💛', '💜', '🩷', '♥️'];
+      var confettiColors = ['#f9a8d4', '#fbcfe8', '#f472b6', '#ec4899', '#db2777', '#fbbf24', '#a78bfa', '#6ee7b7', '#fca5a5', '#93c5fd'];
+      for (var i = 0; i < 30; i++) {
+        var el = document.createElement('span');
+        el.className = 'celebration-heart';
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.bottom = '-5%';
+        el.style.fontSize = (16 + Math.random() * 28) + 'px';
+        el.style.animationDuration = (2 + Math.random() * 3) + 's';
+        el.style.animationDelay = (Math.random() * 2) + 's';
+        container.appendChild(el);
+      }
+      for (var j = 0; j < 60; j++) {
+        var el2 = document.createElement('div');
+        el2.className = 'confetti-piece';
+        el2.style.left = Math.random() * 100 + '%';
+        el2.style.top = '-2%';
+        el2.style.width = (4 + Math.random() * 8) + 'px';
+        el2.style.height = (4 + Math.random() * 8) + 'px';
+        el2.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        el2.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        el2.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+        el2.style.animationDelay = (Math.random() * 1.5) + 's';
+        container.appendChild(el2);
+      }
+      setTimeout(function () { container.innerHTML = ''; }, 7000);
+    }
+
+    resetBtn.addEventListener('click', function () {
+      selectedFiles = [];
+      renderFiles();
+      hideMessage();
+      uploadCard.style.display = '';
+      successScreen.classList.remove('visible');
+      document.getElementById('celebrationContainer').innerHTML = '';
+    });
+  </script>
+
+  <!-- ─── AWS SDK v2 ─── -->
+  <script src="https://unpkg.com/aws-sdk@2.1692.0/dist/aws-sdk.min.js"></script>
+
+  <!-- ─── AWS Upload Script ─── -->
+  <script>
+    var CONFIG = {
+      bucketName: 'dugun-medya-talha-2026',
+      region: 'eu-central-1',
+      identityPoolId: 'eu-central-1:1854ddcf-1f32-4d44-8ace-b194036b8752',
+    };
+
+    AWS.config.region = CONFIG.region;
+    AWS.config.credentials = new AWS.CognitoIdentityCredentials({
+      IdentityPoolId: CONFIG.identityPoolId,
+    });
+
+    var s3 = new AWS.S3({ apiVersion: '2006-03-01' });
+
+    function uploadFile(file, idx) {
+      return new Promise(function (resolve) {
+        var key = buildKey(file);
+        var progressBar = document.getElementById('progress-' + idx);
+        var progressText = document.getElementById('progress-text-' + idx);
+        var statusEl = document.getElementById('status-' + idx);
+        var removeBtn = document.querySelector('[data-idx="' + idx + '"]');
+        if (removeBtn) removeBtn.style.display = 'none';
+
+        var managed = s3.upload({
+          Bucket: CONFIG.bucketName,
+          Key: key,
+          Body: file,
+          ContentType: file.type,
+        });
+
+        managed.on('httpUploadProgress', function (progress) {
+          if (progress.loaded && progress.total) {
+            var pct = Math.round((progress.loaded / progress.total) * 100);
+            progressBar.style.width = pct + '%';
+            progressText.textContent = formatSize(progress.loaded) + ' / ' + formatSize(progress.total) + ' — %' + pct;
+          } else if (progress.loaded) {
+            progressBar.style.width = '50%';
+            progressText.textContent = formatSize(progress.loaded) + ' yüklendi...';
+          }
+        });
+
+        managed.send(function (err) {
+          if (err) {
+            progressBar.style.width = '100%';
+            progressBar.classList.add('error');
+            progressText.textContent = 'Yüklenemedi';
+            statusEl.textContent = '❌';
+            resolve(false);
+          } else {
+            progressBar.style.width = '100%';
+            progressBar.classList.add('success');
+            progressText.textContent = 'Tamamlandı';
+            statusEl.textContent = '✅';
+            resolve(true);
+          }
+        });
+      });
+    }
+
+    document.getElementById('uploadBtn').addEventListener('click', async function () {
+      if (isUploading || selectedFiles.length === 0) return;
+
+      isUploading = true;
+      uploadBtn.disabled = true;
+      selectBtn.disabled = true;
+
+      var spinner = document.createElement('span');
+      spinner.className = 'spinner';
+      uploadBtn.textContent = ' Yükleniyor...';
+      uploadBtn.insertBefore(spinner, uploadBtn.firstChild);
+
+      hideMessage();
+      fileList.querySelectorAll('.file-item-remove').forEach(function (b) { b.style.display = 'none'; });
+
+      var allSuccess = true;
+      var failCount = 0;
+
+      for (var i = 0; i < selectedFiles.length; i++) {
+        var ok = await uploadFile(selectedFiles[i], i);
+        if (!ok) { allSuccess = false; failCount++; }
+      }
+
+      isUploading = false;
+      uploadBtn.disabled = false;
+      selectBtn.disabled = false;
+      uploadBtn.textContent = '💌 Yükle';
+
+      if (allSuccess) {
+        uploadCard.style.display = 'none';
+        successScreen.classList.add('visible');
+        triggerCelebration();
+      } else {
+        showMessage(failCount + ' dosya yüklenemedi. Lütfen internet bağlantınızı kontrol edip tekrar deneyin. 🙏', 'error');
+        uploadBtn.classList.add('visible');
+      }
+    });
+  </script>
+</body>
+
+</html>
